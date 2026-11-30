@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>My YouTube Music Library</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PERSONAL LIBRARY</p>
+        <h1>My Music</h1>
+        <p class="subtitle">Save YouTube links and play them from one simple list.</p>
+      </div>
+      <button id="openAdd" class="primary">+ Add song</button>
+    </header>
+
+    <section id="addPanel" class="panel add-panel hidden" aria-label="Add a song">
+      <form id="songForm">
+        <label>Song name<input id="songName" maxlength="120" placeholder="Example: My favorite song" required /></label>
+        <label>YouTube URL<input id="songUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." required /></label>
+        <div class="form-actions">
+          <button type="button" id="cancelAdd" class="ghost">Cancel</button>
+          <button type="submit" class="primary">Save song</button>
+        </div>
+        <p id="formMessage" class="message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <div class="layout">
+      <section class="panel library">
+        <div class="library-head">
+          <div><h2>Songs</h2><span id="songCount">0 songs</span></div>
+          <input id="search" type="search" placeholder="Search songs" aria-label="Search songs" />
+        </div>
+        <div class="library-actions">
+          <input id="importSongs" type="file" accept=".json,application/json" class="file-input" />
+          <label class="ghost file-label" for="importSongs">Import JSON</label>
+          <button type="button" id="exportSongs" class="ghost">Export JSON</button>
+        </div>
+        <p id="libraryMessage" class="library-message" aria-live="polite"></p>
+        <div id="songList" class="song-list"></div>
+      </section>
+
+      <aside class="panel player-panel">
+        <div class="art" aria-hidden="true"><span>♫</span></div>
+        <p class="eyebrow center">NOW PLAYING</p>
+        <h2 id="nowTitle" class="now-title">Choose a song</h2>
+        <a id="youtubeLink" class="youtube-link hidden" target="_blank" rel="noopener">Open on YouTube</a>
+
+        <!-- YouTube requires a visible embedded player. -->
+        <div class="video-wrap"><div id="player"></div></div>
+
+        <div class="controls">
+          <button type="button" id="prev" aria-label="Previous song">◀</button>
+          <button type="button" id="playPause" class="play" aria-label="Play or pause">▶</button>
+          <button type="button" id="next" aria-label="Next song">▶</button>
+        </div>
+        <label class="volume">Volume <input id="volume" type="range" min="0" max="100" value="70" /></label>
+        <p id="playerStatus" class="status" aria-live="polite">Player loading…</p>
+      </aside>
+    </div>
+  </main>
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="app.js"></script>
+</body>
+</html>
